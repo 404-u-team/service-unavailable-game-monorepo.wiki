@@ -1,4 +1,6 @@
-Welcome to the service-unavailable-game-monorepo wiki!
+# Backend Wiki
+
+## Общая архитектура бэкенда
 ```mermaid
 graph LR
     User[Пользователь] --> Frontend[Frontend]
@@ -8,3 +10,6 @@ graph LR
         Kafka[Kafka\nОчередь на обработку симуляций] -->|Принятие запроса на симуляцию| SimulationAPI2[Simulation API] 
     CoreAPI --> DB[БД]
 ```
+
+## Процесс симуляции пользовательской системы
+
