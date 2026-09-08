@@ -42,3 +42,28 @@ sequenceDiagram
     CoreAPI->>Frontend: Отправляет через WebSocket (по userId)
     Frontend->>User: Отображает результат
 ```
+
+## Схема БД
+```mermaid
+erDiagram
+    Users {
+        uuid id PK
+        string username UK "VARCHAR(255) NOT NULL"
+        string email UK "VARCHAR(255) NOT NULL"
+        string password_hash "VARCHAR(255) NOT NULL"
+        json simulation_config
+        enum simulation_status "pending|processing|completed|failed"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    SimulationResults {
+        bigint id PK
+        uuid user_id FK 
+        json result_data
+        enum status "success|error"
+        timestamp completed_at
+    }
+
+    Users ||--|| SimulationResults : "" 
+```
